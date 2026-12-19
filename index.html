@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bhrigu Saral Paddhati (BSP) Engine | Bhrigu Nandi Nadi & Predictive Matrix | Created by Raghav B Joshi</title>
+  <title>Bhrigu Saral Paddhati (BSP) Engine | Predictive Matrix & Birth Chart Generator | Created by Raghav B Joshi</title>
   
   <!-- Google Fonts: Cinzel & Outfit -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,10 +62,10 @@
               Bhrigu Saral Paddhati
             </h1>
             <span class="px-2 py-0.5 text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-full tracking-wider uppercase">
-              BSP Engine v3.5
+              BSP Engine v4.0
             </span>
             <span class="px-2 py-0.5 text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full tracking-wider uppercase hidden md:inline">
-              Bhrigu Nandi Nadi • Vedic Matrix
+              Multi-Ayanamsha • Real Ephemeris
             </span>
           </div>
           <div class="flex items-center gap-2 mt-0.5 flex-wrap">
@@ -74,33 +74,48 @@
               Created by <strong class="font-bold text-amber-200">Raghav B Joshi</strong>
             </span>
             <span class="text-slate-500 hidden sm:inline">•</span>
-            <p class="text-xs text-slate-400 hidden sm:inline">Sage Bhrigu Canon • Trine Combos (1-5-9) • Upapada Lagna • Job vs Business</p>
+            <p class="text-xs text-slate-400 hidden sm:inline">Sage Bhrigu Canon • Trines (1-5-9) • Job vs Business Matrix</p>
           </div>
         </div>
       </div>
 
-      <!-- Quick Controls & Actions -->
+      <!-- Quick Controls: New Chart Modal, Ayanamsha Picker, Presets, Export -->
       <div class="flex items-center flex-wrap gap-2">
-        <!-- Preset Selector Dropdown -->
-        <div class="relative">
-          <select id="preset-selector" class="bg-vedic-card text-xs text-amber-300 border border-amber-500/30 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-amber-500 cursor-pointer shadow-sm">
-            <option value="" disabled>-- Load Famous Chart --</option>
-            <option value="steve-jobs" selected>Case 1: Steve Jobs (Tech Titan)</option>
-            <option value="einstein">Case 2: Albert Einstein (Relativity Genius)</option>
-            <option value="swami-vivekananda">Case 3: Swami Vivekananda (Moksha & Vedanta)</option>
-            <option value="indira-gandhi">Case 4: Indira Gandhi (Power Politics)</option>
-            <option value="bill-gates">Case 5: Bill Gates (Software Tycoon)</option>
-            <option value="tech-businessman">Case 6: Global Tech Entrepreneur (Commerce Trine)</option>
-            <option value="mystic-astrologer">Case 7: Master Astrologer & Mystic (Intuition Trine)</option>
-            <option value="classic-bhrigu">Case 8: Aries Exalted Blueprint</option>
+        
+        <!-- GENERATE BIRTH CHART BUTTON (NAME, DOB, TOB, POB) -->
+        <button id="btn-open-birth-modal" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-xs font-bold text-slate-950 shadow-md shadow-amber-500/25 transition transform hover:scale-[1.02] border border-amber-300/40">
+          <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+          <span>Calculate Birth Chart</span>
+          <span class="text-[9px] px-1 bg-amber-950 text-amber-200 rounded font-mono hidden sm:inline">DOB/POB</span>
+        </button>
+
+        <!-- AYANAMSHA SELECTOR DROPDOWN -->
+        <div class="relative flex items-center gap-1 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1">
+          <span class="text-[10px] text-slate-400 font-medium">Ayanamsha:</span>
+          <select id="header-ayanamsha-select" class="bg-transparent text-xs text-amber-300 font-semibold focus:outline-none cursor-pointer">
+            <option value="lahiri" selected>Lahiri (Chitra Paksha)</option>
+            <option value="raman">B.V. Raman</option>
+            <option value="kp">Krishnamurti (KP)</option>
+            <option value="yukteshwar">Sri Yukteshwar</option>
+            <option value="true_chitra">Pushya Paksha / True</option>
+            <option value="sayana">Sayana (Tropical 0°)</option>
           </select>
         </div>
 
-        <!-- Custom Edit Chart Button -->
-        <button id="btn-open-editor" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-vedic-card hover:bg-slate-800 text-xs text-slate-200 border border-slate-700 transition">
-          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-          <span class="hidden sm:inline">Edit Kundali</span>
-        </button>
+        <!-- Preset Selector Dropdown -->
+        <div class="relative hidden lg:block">
+          <select id="preset-selector" class="bg-vedic-card text-xs text-amber-300 border border-amber-500/30 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-amber-500 cursor-pointer shadow-sm">
+            <option value="" disabled>-- Load Famous Chart --</option>
+            <option value="steve-jobs" selected>Case 1: Steve Jobs (Tech Titan)</option>
+            <option value="einstein">Case 2: Albert Einstein (Physics Genius)</option>
+            <option value="swami-vivekananda">Case 3: Swami Vivekananda (Vedanta Master)</option>
+            <option value="indira-gandhi">Case 4: Indira Gandhi (Stateswoman)</option>
+            <option value="bill-gates">Case 5: Bill Gates (Software Tycoon)</option>
+            <option value="tech-businessman">Case 6: Global Tech Entrepreneur</option>
+            <option value="mystic-astrologer">Case 7: Master Astrologer & Mystic</option>
+            <option value="classic-bhrigu">Case 8: Aries Exalted Blueprint</option>
+          </select>
+        </div>
 
         <!-- Export / Print Button -->
         <button id="btn-print-report" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-xs text-amber-300 border border-amber-500/30 transition">
@@ -112,7 +127,7 @@
     </div>
   </header>
 
-  <!-- QUICK SUMMARY METRICS BAR WITH SPECIAL GUIDANCE PILL -->
+  <!-- QUICK SUMMARY METRICS BAR -->
   <section class="bg-vedic-card/60 border-b border-vedic-border px-4 sm:px-6 py-2 text-xs">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-y-2 gap-x-4">
       
@@ -134,18 +149,18 @@
         </div>
         <div class="h-3.5 w-px bg-slate-700 hidden sm:block"></div>
         <div class="flex items-center gap-1.5">
+          <span class="text-slate-400">Ayanamsha:</span>
+          <span id="metric-ayanamsha-val" class="font-semibold text-amber-400 bg-amber-950/60 border border-amber-500/30 px-1.5 py-0.5 rounded font-mono">Lahiri 23°51'</span>
+        </div>
+        <div class="h-3.5 w-px bg-slate-700 hidden md:block"></div>
+        <div class="flex items-center gap-1.5 hidden md:flex">
           <span class="text-slate-400">Bhrigu Bindu (BB):</span>
-          <span id="metric-bb" class="font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-1.5 py-0.5 rounded">Scorpio 22°14' (H3)</span>
+          <span id="metric-bb" class="font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-1.5 py-0.5 rounded">Scorpio 22° (H3)</span>
         </div>
         <div class="h-3.5 w-px bg-slate-700 hidden md:block"></div>
         <div class="flex items-center gap-1.5 hidden md:flex">
           <span class="text-slate-400">Upapada (UL):</span>
           <span id="metric-ul" class="font-semibold text-rose-300 bg-rose-950/60 border border-rose-500/30 px-1.5 py-0.5 rounded">Taurus (H9)</span>
-        </div>
-        <div class="h-3.5 w-px bg-slate-700 hidden md:block"></div>
-        <div class="flex items-center gap-1.5 hidden md:flex">
-          <span class="text-slate-400">Rules Active:</span>
-          <span id="metric-active-rules-count" class="font-bold text-amber-400">8</span>
         </div>
       </div>
 
@@ -153,8 +168,8 @@
       <div class="flex items-center gap-2 flex-wrap">
         <!-- Direct Pill to Marriage & Career -->
         <button id="quick-pill-marriage-career" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-500/20 via-rose-500/20 to-indigo-500/20 hover:from-amber-500/30 hover:to-indigo-500/30 text-amber-200 border border-amber-500/40 px-3 py-1 rounded-full text-xs font-semibold shadow-sm transition transform hover:scale-105">
-          <span class="text-xs">💍</span>
-          <span class="text-xs">💼</span>
+          <span>💍</span>
+          <span>💼</span>
           <span>Marriage & Career Guidance</span>
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
         </button>
@@ -162,8 +177,8 @@
         <!-- Pill to Nadi & Trine Decoder -->
         <button id="quick-pill-nadi-decoder" class="flex items-center gap-1.5 bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/40 px-2.5 py-1 rounded-full text-xs font-semibold shadow-sm transition">
           <span>⚡</span>
-          <span class="hidden sm:inline">Nadi & Trine Decoder</span>
-          <span class="sm:hidden">Nadi Trines</span>
+          <span class="hidden sm:inline">Nadi Trines & Debts</span>
+          <span class="sm:hidden">Trines</span>
         </button>
       </div>
 
@@ -239,6 +254,38 @@
     <!-- TAB 1: KUNDALI & BSP RAYS VISUALIZER -->
     <!-- ========================================== -->
     <section id="view-chart" class="tab-pane active space-y-6">
+      
+      <!-- Native Summary Card with Birth Details & Ayanamsha -->
+      <div id="chart-birth-summary-strip" class="bg-slate-900/80 rounded-xl border border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-3 flex-wrap">
+          <div class="flex items-center gap-1.5 text-amber-300 font-semibold">
+            <span class="text-slate-400">Profile:</span>
+            <span id="strip-profile-name">Steve Jobs</span>
+          </div>
+          <span class="text-slate-600">|</span>
+          <div class="flex items-center gap-1 text-slate-300">
+            <span class="text-slate-400">DOB:</span>
+            <span id="strip-profile-dob" class="font-mono">1955-02-24</span>
+          </div>
+          <span class="text-slate-600">|</span>
+          <div class="flex items-center gap-1 text-slate-300">
+            <span class="text-slate-400">TOB:</span>
+            <span id="strip-profile-tob" class="font-mono">19:15:00</span>
+          </div>
+          <span class="text-slate-600">|</span>
+          <div class="flex items-center gap-1 text-slate-300">
+            <span class="text-slate-400">POB:</span>
+            <span id="strip-profile-pob">San Francisco, California, USA</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="strip-profile-ayanamsha" class="px-2 py-0.5 rounded bg-indigo-950/70 border border-indigo-500/40 text-indigo-300 font-mono text-[11px]">
+            Lahiri (23° 51' 39")
+          </span>
+          <button id="btn-quick-recalc" class="text-amber-400 hover:text-amber-300 underline text-[11px] font-medium">Edit Birth Details</button>
+        </div>
+      </div>
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         
         <!-- Chart Canvas Column (SVG) -->
@@ -375,8 +422,9 @@
               <p class="text-slate-300 text-[11px] leading-tight">
                 Rahu-Moon midpoint; destiny portal. Transits of Saturn/Jupiter trigger life events.
               </p>
-              <div class="text-[10px] text-emerald-400 font-medium pt-1 border-t border-emerald-900/50" id="bb-house-tag">
-                Active in House 3
+              <div class="text-[10px] text-emerald-400 font-medium pt-1 border-t border-emerald-900/50 flex justify-between">
+                <span id="bb-house-tag">Active in House 3</span>
+                <span id="bb-nakshatra-tag" class="text-slate-400">Jyeshtha Pada 2</span>
               </div>
             </div>
 
@@ -389,8 +437,9 @@
               <p class="text-slate-300 text-[11px] leading-tight">
                 Reflects marriage sustenance and spouse family status (Nadi decoding).
               </p>
-              <div class="text-[10px] text-rose-400 font-medium pt-1 border-t border-rose-950/50" id="ul-sustenance-tag">
-                2nd from UL: Gemini (H10)
+              <div class="text-[10px] text-rose-400 font-medium pt-1 border-t border-rose-950/50 flex justify-between">
+                <span id="ul-sustenance-tag">2nd from UL: Gemini (H10)</span>
+                <span id="ul-lord-tag" class="text-slate-400">Lord: Venus</span>
               </div>
             </div>
           </div>
@@ -696,7 +745,7 @@
         <!-- Marriage Vedic Remedies -->
         <div class="bg-vedic-card rounded-xl border border-rose-500/30 p-5 space-y-3 text-xs">
           <h3 class="font-cinzel text-sm font-bold text-rose-300 flex items-center gap-2">
-            <span>Sage Bhrigu & Nadi Remedies for Matrimonial Bliss</span>
+            <span>Sage Bhrigu Remedies for Matrimonial Bliss</span>
           </h3>
           <div id="marriage-remedies-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-300">
             <!-- Rendered by JS -->
@@ -1030,6 +1079,127 @@
     </section>
 
   </main>
+
+  <!-- ================================================================= -->
+  <!-- MODAL: BIRTH CHART GENERATOR (NAME, DOB, TOB, POB & AYANAMSHA) -->
+  <!-- ================================================================= -->
+  <div id="birth-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 hidden">
+    <div class="bg-vedic-surface border border-amber-500/50 rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl relative p-5 sm:p-7 space-y-5">
+      
+      <!-- Modal Close Button -->
+      <button id="btn-close-birth-modal" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1 rounded-lg hover:bg-slate-800 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <!-- Modal Title -->
+      <div class="space-y-1">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span class="text-xs uppercase font-bold text-amber-400 tracking-wider font-cinzel">Astronomical Ephemeris Engine</span>
+        </div>
+        <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-slate-100">
+          Calculate Birth Chart (Kundali)
+        </h2>
+        <p class="text-xs text-slate-300">
+          Enter birth credentials to compute precise planetary longitudes, Lagna, Bhrigu Bindu, Upapada Lagna, and Bhrigu Saral Paddhati activations.
+        </p>
+      </div>
+
+      <!-- Input Form -->
+      <form id="birth-details-form" class="space-y-4 text-xs">
+        
+        <!-- Row 1: Native Name & Gender -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2 space-y-1">
+            <label class="block text-slate-300 font-medium">Full Name of Native <span class="text-amber-400">*</span></label>
+            <input type="text" id="birth-input-name" required placeholder="e.g. Steve Jobs" value="Steve Jobs" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 focus:outline-none focus:ring-1 focus:ring-amber-500">
+          </div>
+          <div class="space-y-1">
+            <label class="block text-slate-300 font-medium">Gender</label>
+            <select id="birth-input-gender" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-slate-200 focus:outline-none focus:ring-1 focus:ring-amber-500">
+              <option value="Male" selected>Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 2: Date of Birth & Time of Birth -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1">
+            <label class="block text-slate-300 font-medium">Date of Birth (DOB) <span class="text-amber-400">*</span></label>
+            <input type="date" id="birth-input-date" required value="1955-02-24" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-amber-300 font-mono focus:outline-none focus:ring-1 focus:ring-amber-500">
+          </div>
+          <div class="space-y-1">
+            <label class="block text-slate-300 font-medium">Time of Birth (TOB - 24hr or AM/PM) <span class="text-amber-400">*</span></label>
+            <input type="time" step="1" id="birth-input-time" required value="19:15:00" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-amber-300 font-mono focus:outline-none focus:ring-1 focus:ring-amber-500">
+          </div>
+        </div>
+
+        <!-- Row 3: Place of Birth (Search Preset or Manual Coordinates) -->
+        <div class="space-y-2 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <div class="flex items-center justify-between">
+            <label class="block text-slate-300 font-medium">Place of Birth (POB) <span class="text-amber-400">*</span></label>
+            <span class="text-[10px] text-amber-300/80">Auto-fills Latitude, Longitude & Timezone</span>
+          </div>
+          
+          <!-- City Preset Selector -->
+          <select id="birth-city-preset" class="w-full bg-slate-900 border border-amber-500/30 text-amber-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-1 focus:ring-amber-500">
+            <option value="" disabled>-- Select City / Coordinates Preset --</option>
+            <!-- Dynamically populated from cities database -->
+          </select>
+
+          <!-- Or Manual Coordinates Expansion -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px]">
+            <div>
+              <span class="text-slate-400 block text-[10px]">Latitude (° N/S)</span>
+              <input type="number" step="0.0001" id="birth-input-lat" value="37.7749" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-slate-200 font-mono">
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[10px]">Longitude (° E/W)</span>
+              <input type="number" step="0.0001" id="birth-input-lon" value="-122.4194" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-slate-200 font-mono">
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[10px]">Timezone Offset (UTC)</span>
+              <input type="number" step="0.5" id="birth-input-tz" value="-8.0" class="w-full bg-slate-950 border border-slate-700 rounded px-2 py-1 text-slate-200 font-mono">
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: Ayanamsha Selection System -->
+        <div class="space-y-1.5 bg-indigo-950/20 p-3 rounded-xl border border-indigo-500/30">
+          <label class="block text-indigo-300 font-semibold flex items-center justify-between">
+            <span>Ayanamsha Calculation System</span>
+            <span id="modal-ayanamsha-preview" class="text-[10px] font-mono text-amber-300">Offset: ~23° 51' 39"</span>
+          </label>
+          <select id="birth-input-ayanamsha" class="w-full bg-slate-900 border border-indigo-500/40 rounded-lg px-3 py-2 text-indigo-200 focus:outline-none focus:ring-1 focus:ring-indigo-400 font-medium">
+            <option value="lahiri" selected>Lahiri (Chitra Paksha) - Standard Indian Ephemeris</option>
+            <option value="raman">B.V. Raman - Traditional Raman Research Institute</option>
+            <option value="kp">Krishnamurti Paddhati (KP) - Stellar Sub-Lord Canon</option>
+            <option value="yukteshwar">Sri Yukteshwar - The Holy Science Alignment</option>
+            <option value="true_chitra">Pushya Paksha / True Chitra Point</option>
+            <option value="sayana">Sayana (Western Tropical - 0° Ayanamsha)</option>
+          </select>
+          <p class="text-[10px] text-slate-400">
+            Ayanamsha defines the precession difference between Tropical (Sayana) and Sidereal (Nirayana) zodiac. Lahiri is standard for BSP and Nadi canons.
+          </p>
+        </div>
+
+        <!-- Modal Submit Actions -->
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+          <button type="button" id="btn-cancel-birth-modal" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs transition">
+            Cancel
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold text-xs shadow-lg shadow-amber-500/25 transition flex items-center gap-2">
+            <svg class="w-4 h-4 text-slate-950" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+            <span>Generate & Analyze Kundali</span>
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
 
   <!-- PRINTABLE REPORT TEMPLATE (Hidden from normal UI, visible on print) -->
   <div id="printable-report" class="hidden print:block p-8 bg-white text-slate-900">

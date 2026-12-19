@@ -1,0 +1,274 @@
+/* ==========================================================================
+   Bhrigu Saral Paddhati (BSP) Engine - Custom Astrological Styling
+   Created by Raghav B Joshi | Bhrigu Nandi Nadi Synthesis
+   ========================================================================== */
+
+/* Smooth scrolling and typography defaults */
+html {
+  scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  background-color: #080C15;
+  background-image: 
+    radial-gradient(circle at 15% 20%, rgba(245, 158, 11, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 85% 75%, rgba(99, 102, 241, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(6, 182, 212, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 50% 10%, rgba(244, 63, 94, 0.03) 0%, transparent 35%);
+  background-attachment: fixed;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #080C15;
+}
+::-webkit-scrollbar-thumb {
+  background: #1E293B;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #D97706;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Tab Navigation Buttons */
+.tab-btn {
+  color: #94A3B8;
+  border: 1px solid transparent;
+}
+.tab-btn:hover {
+  color: #F1F5F9;
+  background-color: rgba(30, 41, 59, 0.6);
+}
+.tab-btn.active {
+  color: #FDE047;
+  background-color: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.12);
+}
+
+/* Special Highlighted Tab for Marriage & Career */
+.special-feature-tab {
+  position: relative;
+  overflow: hidden;
+}
+.special-feature-tab.active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(244, 63, 94, 0.18), rgba(99, 102, 241, 0.2)) !important;
+  border-color: rgba(245, 158, 11, 0.5) !important;
+  color: #FDE047 !important;
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.25);
+}
+
+/* Nadi & Trines Tab Styling */
+.nadi-tab.active {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(139, 92, 246, 0.2), rgba(6, 182, 212, 0.2)) !important;
+  border-color: rgba(129, 140, 248, 0.6) !important;
+  color: #C7D2FE !important;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.25);
+}
+
+/* Sub-pill buttons in Marriage & Career tab */
+.subpill-btn {
+  border: 1px solid transparent;
+}
+.subpill-btn.active {
+  background-color: rgba(245, 158, 11, 0.25);
+  color: #FDE047;
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.18);
+}
+
+/* Kundali SVG Styling */
+#kundali-svg {
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.4));
+}
+
+.kundali-house-poly {
+  fill: #0F172A;
+  stroke: #334155;
+  stroke-width: 1.5;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.kundali-house-poly:hover {
+  fill: #1E293B;
+  stroke: #F59E0B;
+  stroke-width: 2.2;
+}
+
+.kundali-house-poly.selected {
+  fill: #132238;
+  stroke: #FBBF24;
+  stroke-width: 2.8;
+  filter: drop-shadow(0 0 8px rgba(245, 158, 11, 0.35));
+}
+
+.kundali-house-poly.targeted {
+  fill: rgba(245, 158, 11, 0.18);
+  stroke: #F59E0B;
+  stroke-width: 2;
+  animation: pulse-border 2.5s infinite;
+}
+
+.kundali-house-poly.saturn-targeted {
+  fill: rgba(99, 102, 241, 0.18);
+  stroke: #818CF8;
+  stroke-width: 2;
+}
+
+.kundali-house-poly.rahu-targeted {
+  fill: rgba(6, 182, 212, 0.18);
+  stroke: #22D3EE;
+  stroke-width: 2;
+}
+
+.kundali-house-poly.mars-targeted {
+  fill: rgba(225, 29, 72, 0.18);
+  stroke: #F43F5E;
+  stroke-width: 2;
+}
+
+.kundali-house-poly.trine-highlight {
+  fill: rgba(99, 102, 241, 0.22);
+  stroke: #A5B4FC;
+  stroke-width: 2.2;
+}
+
+/* South Indian Grid Cells */
+.south-grid-box {
+  fill: #0F172A;
+  stroke: #334155;
+  stroke-width: 1.5;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.south-grid-box:hover {
+  fill: #1E293B;
+  stroke: #F59E0B;
+}
+.south-grid-box.selected {
+  fill: #132238;
+  stroke: #FBBF24;
+  stroke-width: 2.5;
+}
+
+/* Ray Lines in SVG */
+.bsp-ray-line {
+  stroke-dasharray: 6 4;
+  animation: dash 1.5s linear infinite;
+  pointer-events: none;
+}
+
+.trine-ray-line {
+  stroke-dasharray: 4 4;
+  animation: dash 2s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes dash {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulse-border {
+  0%, 100% {
+    stroke-opacity: 1;
+  }
+  50% {
+    stroke-opacity: 0.4;
+  }
+}
+
+/* Planet Text & Badges in Kundali */
+.graha-glyph {
+  font-family: 'Cinzel', serif;
+  font-weight: 700;
+  font-size: 11px;
+}
+.rasi-number {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 10px;
+  fill: #94A3B8;
+}
+
+/* Age timeline active pill */
+.age-chip.active {
+  background-color: rgba(245, 158, 11, 0.25);
+  color: #FDE047;
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.2);
+}
+
+.rule-filter-btn.active {
+  background-color: rgba(245, 158, 11, 0.25);
+  color: #FDE047;
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+/* Planet Pill Badges */
+.planet-pill-btn {
+  transition: all 0.2s ease;
+}
+.planet-pill-btn:hover {
+  transform: translateY(-1px);
+}
+.planet-pill-btn.active-planet {
+  box-shadow: 0 0 12px currentColor;
+  transform: scale(1.05);
+}
+
+/* Card glassmorphism subtle enhancement */
+.bg-vedic-card {
+  background-color: rgba(19, 29, 51, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Quick pill subtle glowing pulse */
+#quick-pill-marriage-career {
+  animation: glow-pulse 3s infinite alternate;
+}
+@keyframes glow-pulse {
+  0% {
+    box-shadow: 0 0 6px rgba(245, 158, 11, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 14px rgba(244, 63, 94, 0.35);
+  }
+}
+
+/* Print Stylesheet */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  header, nav, #view-chart, #view-marriage-career, #view-nadi-decoder, #view-predictions, #view-timeline, #view-rules, #view-editor, footer {
+    display: none !important;
+  }
+  #printable-report {
+    display: block !important;
+  }
+  .print-page-break {
+    page-break-after: always;
+  }
+}

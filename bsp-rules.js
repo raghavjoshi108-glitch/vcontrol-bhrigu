@@ -1,7 +1,8 @@
 /**
  * Bhrigu Saral Paddhati (BSP) Canon & Bhrigu Nandi Nadi (BNN) Knowledge Base
  * Codified Bhrigu Predictive Rules, BNN Trines, Upapada Lagna,
- * Karmic Debts (Rinas), Job vs Business parameters, and Presets.
+ * Karmic Debts (Rinas), Job vs Business parameters, Presets,
+ * and Global Cities Database for Birth Chart Generation.
  * Created by Raghav B Joshi
  */
 
@@ -57,6 +58,55 @@ const NAKSHATRAS = [
   "Hasta", "Chitra", "Swati", "Vishakha", "Anuradha", "Jyeshtha",
   "Mula", "Purva Ashadha", "Uttara Ashadha", "Shravana", "Dhanishta", "Shatabhisha",
   "Purva Bhadrapada", "Uttara Bhadrapada", "Revati"
+];
+
+// ==========================================================================
+// GLOBAL CITIES & COORDINATES DATABASE (POB PRESETS)
+// ==========================================================================
+const GLOBAL_CITIES = [
+  { city: "San Francisco, USA", lat: 37.7749, lon: -122.4194, tz: -8.0 },
+  { city: "New Delhi, India", lat: 28.6139, lon: 77.2090, tz: 5.5 },
+  { city: "Mumbai, India", lat: 19.0760, lon: 72.8777, tz: 5.5 },
+  { city: "Bengaluru, India", lat: 12.9716, lon: 77.5946, tz: 5.5 },
+  { city: "Kolkata, India", lat: 22.5726, lon: 88.3639, tz: 5.5 },
+  { city: "Chennai, India", lat: 13.0827, lon: 80.2707, tz: 5.5 },
+  { city: "Hyderabad, India", lat: 17.3850, lon: 78.4867, tz: 5.5 },
+  { city: "Ahmedabad, India", lat: 23.0225, lon: 72.5714, tz: 5.5 },
+  { city: "Pune, India", lat: 18.5204, lon: 73.8567, tz: 5.5 },
+  { city: "Jaipur, India", lat: 26.9124, lon: 75.7873, tz: 5.5 },
+  { city: "Lucknow, India", lat: 26.8467, lon: 80.9462, tz: 5.5 },
+  { city: "Varanasi, India", lat: 25.3176, lon: 82.9739, tz: 5.5 },
+  { city: "Haridwar, India", lat: 29.9457, lon: 78.1642, tz: 5.5 },
+  { city: "Ujjain, India", lat: 23.1765, lon: 75.7885, tz: 5.5 },
+  { city: "Surat, India", lat: 21.1702, lon: 72.8311, tz: 5.5 },
+  { city: "Chandigarh, India", lat: 30.7333, lon: 76.7794, tz: 5.5 },
+  { city: "Bhopal, India", lat: 23.2599, lon: 77.4126, tz: 5.5 },
+  { city: "Indore, India", lat: 22.7196, lon: 75.8577, tz: 5.5 },
+  { city: "Nagpur, India", lat: 21.1458, lon: 79.0882, tz: 5.5 },
+  { city: "Patna, India", lat: 25.5941, lon: 85.1376, tz: 5.5 },
+  { city: "Srinagar, India", lat: 34.0837, lon: 74.7973, tz: 5.5 },
+  { city: "Amritsar, India", lat: 31.6340, lon: 74.8723, tz: 5.5 },
+  { city: "London, UK", lat: 51.5074, lon: -0.1278, tz: 0.0 },
+  { city: "New York, USA", lat: 40.7128, lon: -74.0060, tz: -5.0 },
+  { city: "Los Angeles, USA", lat: 34.0522, lon: -118.2437, tz: -8.0 },
+  { city: "Chicago, USA", lat: 41.8781, lon: -87.6298, tz: -6.0 },
+  { city: "Seattle, USA", lat: 47.6062, lon: -122.3321, tz: -8.0 },
+  { city: "Toronto, Canada", lat: 43.6532, lon: -79.3832, tz: -5.0 },
+  { city: "Vancouver, Canada", lat: 49.2827, lon: -123.1207, tz: -8.0 },
+  { city: "Paris, France", lat: 48.8566, lon: 2.3522, tz: 1.0 },
+  { city: "Berlin, Germany", lat: 52.5200, lon: 13.4050, tz: 1.0 },
+  { city: "Frankfurt, Germany", lat: 50.1109, lon: 8.6821, tz: 1.0 },
+  { city: "Rome, Italy", lat: 41.9028, lon: 12.4964, tz: 1.0 },
+  { city: "Dubai, UAE", lat: 25.2048, lon: 55.2708, tz: 4.0 },
+  { city: "Abu Dhabi, UAE", lat: 24.4539, lon: 54.3773, tz: 4.0 },
+  { city: "Singapore", lat: 1.3521, lon: 103.8198, tz: 8.0 },
+  { city: "Kuala Lumpur, Malaysia", lat: 3.1390, lon: 101.6869, tz: 8.0 },
+  { city: "Bangkok, Thailand", lat: 13.7563, lon: 100.5018, tz: 7.0 },
+  { city: "Tokyo, Japan", lat: 35.6762, lon: 139.6503, tz: 9.0 },
+  { city: "Sydney, Australia", lat: -33.8688, lon: 151.2093, tz: 10.0 },
+  { city: "Melbourne, Australia", lat: -37.8136, lon: 144.9631, tz: 10.0 },
+  { city: "Johannesburg, South Africa", lat: -26.2041, lon: 28.0473, tz: 2.0 },
+  { city: "Moscow, Russia", lat: 55.7558, lon: 37.6173, tz: 3.0 }
 ];
 
 // ==========================================================================
@@ -641,6 +691,12 @@ const BSP_RULES = [
 const PRESET_CHARTS = {
   "steve-jobs": {
     name: "Steve Jobs",
+    dob: "1955-02-24",
+    tob: "19:15:00",
+    pob: "San Francisco, USA",
+    lat: 37.7749,
+    lon: -122.4194,
+    tz: -8.0,
     bio: "Apple Inc. Co-Founder, Design visionary. Virgo Lagna with exalted Jupiter in 11th, Saturn in 3rd.",
     lagna: { sign: 6, degree: 18.4 },
     planets: [
@@ -657,6 +713,12 @@ const PRESET_CHARTS = {
   },
   "einstein": {
     name: "Albert Einstein",
+    dob: "1879-03-14",
+    tob: "11:30:00",
+    pob: "Ulm, Germany",
+    lat: 48.4011,
+    lon: 9.9876,
+    tz: 1.0,
     bio: "Father of General Relativity. Gemini Lagna with 4 planets in 10th house Pisces.",
     lagna: { sign: 3, degree: 19.5 },
     planets: [
@@ -673,6 +735,12 @@ const PRESET_CHARTS = {
   },
   "swami-vivekananda": {
     name: "Swami Vivekananda",
+    dob: "1863-01-12",
+    tob: "06:33:00",
+    pob: "Kolkata, India",
+    lat: 22.5726,
+    lon: 88.3639,
+    tz: 5.89, // LMT
     bio: "Spiritual giant who introduced Vedanta to the West. Sagittarius Lagna with Sun in 1st, Jupiter in 11th.",
     lagna: { sign: 9, degree: 27.5 },
     planets: [
@@ -689,6 +757,12 @@ const PRESET_CHARTS = {
   },
   "indira-gandhi": {
     name: "Indira Gandhi",
+    dob: "1917-11-19",
+    tob: "23:11:00",
+    pob: "Allahabad, India",
+    lat: 25.4358,
+    lon: 81.8463,
+    tz: 5.5,
     bio: "Iron Lady Prime Minister of India. Cancer Lagna with Saturn in 1st, Jupiter in 11th.",
     lagna: { sign: 4, degree: 27.5 },
     planets: [
@@ -705,6 +779,12 @@ const PRESET_CHARTS = {
   },
   "bill-gates": {
     name: "Bill Gates",
+    dob: "1955-10-28",
+    tob: "21:15:00",
+    pob: "Seattle, USA",
+    lat: 47.6062,
+    lon: -122.3321,
+    tz: -8.0,
     bio: "Microsoft Founder, Philanthropist. Gemini Lagna, Exalted Mercury in 4th, Jupiter in 3rd.",
     lagna: { sign: 3, degree: 15.2 },
     planets: [
@@ -721,6 +801,12 @@ const PRESET_CHARTS = {
   },
   "tech-businessman": {
     name: "Global Tech Entrepreneur",
+    dob: "1984-09-12",
+    tob: "08:45:00",
+    pob: "Bengaluru, India",
+    lat: 12.9716,
+    lon: 77.5946,
+    tz: 5.5,
     bio: "Classical Nadi Case: Saturn-Mercury trine, Rahu in 10th, strong 7th house vyapar yogas.",
     lagna: { sign: 7, degree: 12.0 }, // Libra Lagna
     planets: [
@@ -737,6 +823,12 @@ const PRESET_CHARTS = {
   },
   "mystic-astrologer": {
     name: "Master Astrologer & Mystic",
+    dob: "1978-11-20",
+    tob: "05:15:00",
+    pob: "Ujjain, India",
+    lat: 23.1765,
+    lon: 75.7885,
+    tz: 5.5,
     bio: "Classical Nadi Case: Jupiter-Ketu trine, Venus-Ketu contact, Mercury in 8th, clairvoyant.",
     lagna: { sign: 8, degree: 15.0 }, // Scorpio Lagna
     planets: [
@@ -753,6 +845,12 @@ const PRESET_CHARTS = {
   },
   "classic-bhrigu": {
     name: "Aries Exalted Archetype",
+    dob: "1990-04-15",
+    tob: "06:00:00",
+    pob: "New Delhi, India",
+    lat: 28.6139,
+    lon: 77.2090,
+    tz: 5.5,
     bio: "Classical Aries Blueprint illustrating pure pristine placements and BSP ray interactions.",
     lagna: { sign: 1, degree: 15.0 },
     planets: [

@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhrigu Saral Paddhati (BSP) Engine | Bhrigu Nandi Nadi & Predictive Matrix | Created by Raghav B Joshi</title>
+  
+  <!-- Google Fonts: Cinzel & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800;900&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            vedic: {
+              gold: '#F59E0B',
+              amber: '#D97706',
+              dark: '#080C15',
+              surface: '#0F172A',
+              card: '#131D33',
+              border: '#1E293B',
+              crimson: '#E11D48',
+              indigo: '#6366F1',
+              cyan: '#06B6D4',
+              emerald: '#10B981',
+              accent: '#FDE047',
+              rose: '#F43F5E',
+              violet: '#8B5CF6'
+            }
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            sans: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-vedic-dark text-slate-100 font-sans min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- TOP HEADER -->
+  <header class="border-b border-vedic-border/80 bg-vedic-surface/90 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      
+      <!-- Brand & Title with Creator Attribution -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 via-amber-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-white font-cinzel font-bold text-xl border border-amber-400/30 shrink-0">
+          ॐ
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-cinzel text-base sm:text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-amber-100 to-amber-400">
+              Bhrigu Saral Paddhati
+            </h1>
+            <span class="px-2 py-0.5 text-[10px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 rounded-full tracking-wider uppercase">
+              BSP Engine v3.5
+            </span>
+            <span class="px-2 py-0.5 text-[10px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 rounded-full tracking-wider uppercase hidden md:inline">
+              Bhrigu Nandi Nadi • Vedic Matrix
+            </span>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+            <span class="inline-flex items-center gap-1 text-[11px] font-medium text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded border border-amber-500/30 shadow-sm">
+              <svg class="w-3 h-3 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg>
+              Created by <strong class="font-bold text-amber-200">Raghav B Joshi</strong>
+            </span>
+            <span class="text-slate-500 hidden sm:inline">•</span>
+            <p class="text-xs text-slate-400 hidden sm:inline">Sage Bhrigu Canon • Trine Combos (1-5-9) • Upapada Lagna • Job vs Business</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Controls & Actions -->
+      <div class="flex items-center flex-wrap gap-2">
+        <!-- Preset Selector Dropdown -->
+        <div class="relative">
+          <select id="preset-selector" class="bg-vedic-card text-xs text-amber-300 border border-amber-500/30 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-amber-500 cursor-pointer shadow-sm">
+            <option value="" disabled>-- Load Famous Chart --</option>
+            <option value="steve-jobs" selected>Case 1: Steve Jobs (Tech Titan)</option>
+            <option value="einstein">Case 2: Albert Einstein (Relativity Genius)</option>
+            <option value="swami-vivekananda">Case 3: Swami Vivekananda (Moksha & Vedanta)</option>
+            <option value="indira-gandhi">Case 4: Indira Gandhi (Power Politics)</option>
+            <option value="bill-gates">Case 5: Bill Gates (Software Tycoon)</option>
+            <option value="tech-businessman">Case 6: Global Tech Entrepreneur (Commerce Trine)</option>
+            <option value="mystic-astrologer">Case 7: Master Astrologer & Mystic (Intuition Trine)</option>
+            <option value="classic-bhrigu">Case 8: Aries Exalted Blueprint</option>
+          </select>
+        </div>
+
+        <!-- Custom Edit Chart Button -->
+        <button id="btn-open-editor" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-vedic-card hover:bg-slate-800 text-xs text-slate-200 border border-slate-700 transition">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          <span class="hidden sm:inline">Edit Kundali</span>
+        </button>
+
+        <!-- Export / Print Button -->
+        <button id="btn-print-report" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 text-xs text-amber-300 border border-amber-500/30 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span class="hidden sm:inline">Export Report</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- QUICK SUMMARY METRICS BAR WITH SPECIAL GUIDANCE PILL -->
+  <section class="bg-vedic-card/60 border-b border-vedic-border px-4 sm:px-6 py-2 text-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-y-2 gap-x-4">
+      
+      <!-- Native Details -->
+      <div class="flex items-center gap-3 sm:gap-4 flex-wrap">
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-400">Native:</span>
+          <span id="metric-native-name" class="font-semibold text-slate-100 font-cinzel tracking-wide">Steve Jobs</span>
+        </div>
+        <div class="h-3.5 w-px bg-slate-700 hidden sm:block"></div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-400">Lagna:</span>
+          <span id="metric-lagna" class="font-semibold text-amber-300">Virgo 18°24'</span>
+        </div>
+        <div class="h-3.5 w-px bg-slate-700 hidden sm:block"></div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-400">Moon:</span>
+          <span id="metric-moon" class="font-semibold text-sky-300">Pisces 07°10'</span>
+        </div>
+        <div class="h-3.5 w-px bg-slate-700 hidden sm:block"></div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-slate-400">Bhrigu Bindu (BB):</span>
+          <span id="metric-bb" class="font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 px-1.5 py-0.5 rounded">Scorpio 22°14' (H3)</span>
+        </div>
+        <div class="h-3.5 w-px bg-slate-700 hidden md:block"></div>
+        <div class="flex items-center gap-1.5 hidden md:flex">
+          <span class="text-slate-400">Upapada (UL):</span>
+          <span id="metric-ul" class="font-semibold text-rose-300 bg-rose-950/60 border border-rose-500/30 px-1.5 py-0.5 rounded">Taurus (H9)</span>
+        </div>
+        <div class="h-3.5 w-px bg-slate-700 hidden md:block"></div>
+        <div class="flex items-center gap-1.5 hidden md:flex">
+          <span class="text-slate-400">Rules Active:</span>
+          <span id="metric-active-rules-count" class="font-bold text-amber-400">8</span>
+        </div>
+      </div>
+
+      <!-- Quick Action Guidance Pills -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Direct Pill to Marriage & Career -->
+        <button id="quick-pill-marriage-career" class="flex items-center gap-1.5 bg-gradient-to-r from-amber-500/20 via-rose-500/20 to-indigo-500/20 hover:from-amber-500/30 hover:to-indigo-500/30 text-amber-200 border border-amber-500/40 px-3 py-1 rounded-full text-xs font-semibold shadow-sm transition transform hover:scale-105">
+          <span class="text-xs">💍</span>
+          <span class="text-xs">💼</span>
+          <span>Marriage & Career Guidance</span>
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+        </button>
+
+        <!-- Pill to Nadi & Trine Decoder -->
+        <button id="quick-pill-nadi-decoder" class="flex items-center gap-1.5 bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/40 px-2.5 py-1 rounded-full text-xs font-semibold shadow-sm transition">
+          <span>⚡</span>
+          <span class="hidden sm:inline">Nadi & Trine Decoder</span>
+          <span class="sm:hidden">Nadi Trines</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TAB NAVIGATION -->
+  <nav class="bg-vedic-surface/80 border-b border-vedic-border/70 sticky top-[53px] z-30 backdrop-blur-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between overflow-x-auto no-scrollbar">
+      <div class="flex items-center space-x-1 sm:space-x-2 py-2">
+        
+        <!-- Tab 1: Kundali & Rays -->
+        <button data-tab="chart" class="tab-btn active px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Kundali & Rays</span>
+        </button>
+
+        <!-- Tab 2: Marriage & Career Life (Job vs Business) -->
+        <button data-tab="marriage-career" class="tab-btn special-feature-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap bg-gradient-to-r from-amber-500/10 via-rose-500/10 to-indigo-500/10 border-amber-500/30 text-amber-200 shadow-sm">
+          <span class="flex items-center -space-x-1">
+            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+          </span>
+          <span class="font-bold">Marriage & Career Life</span>
+          <span class="text-[9px] uppercase px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-300 font-bold border border-amber-500/40 hidden sm:inline">Job vs Business</span>
+        </button>
+
+        <!-- Tab 3: BNN Nadi & Trines Decoder -->
+        <button data-tab="nadi-decoder" class="tab-btn nadi-tab px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap border-indigo-500/40 text-indigo-200">
+          <span class="text-indigo-400 text-sm">⚡</span>
+          <span class="font-bold">Nadi & Trines Decoder</span>
+          <span class="text-[9px] uppercase px-1.5 py-0.5 rounded bg-indigo-500/25 text-indigo-300 font-bold border border-indigo-500/40 hidden sm:inline">Trines 1-5-9 & Debts</span>
+        </button>
+
+        <!-- Tab 4: BSP Predictions -->
+        <button data-tab="predictions" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span>BSP Predictions</span>
+        </button>
+
+        <!-- Tab 5: Age Timeline -->
+        <button data-tab="timeline" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Age Timeline</span>
+        </button>
+
+        <!-- Tab 6: Rule Explorer -->
+        <button data-tab="rules" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Rule Explorer</span>
+        </button>
+
+        <!-- Tab 7: Chart Builder & Sandbox -->
+        <button data-tab="editor" class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 whitespace-nowrap">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span>Chart Builder</span>
+        </button>
+      </div>
+
+      <!-- Quick Chart Style Toggle (North vs South Indian) -->
+      <div class="flex items-center gap-1 bg-slate-900 border border-slate-700/80 rounded-lg p-0.5 ml-2">
+        <button id="toggle-north" class="px-2.5 py-1 text-xs rounded font-medium bg-amber-500/20 text-amber-300 transition">North</button>
+        <button id="toggle-south" class="px-2.5 py-1 text-xs rounded font-medium text-slate-400 hover:text-slate-200 transition">South</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-5 w-full">
+
+    <!-- ========================================== -->
+    <!-- TAB 1: KUNDALI & BSP RAYS VISUALIZER -->
+    <!-- ========================================== -->
+    <section id="view-chart" class="tab-pane active space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Chart Canvas Column (SVG) -->
+        <div class="lg:col-span-7 bg-vedic-card rounded-2xl border border-vedic-border p-4 sm:p-6 shadow-xl relative overflow-hidden">
+          
+          <!-- Diagram Header Toolbar -->
+          <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+            <div>
+              <h2 class="font-cinzel text-base sm:text-lg font-bold text-amber-200 flex items-center gap-2">
+                <span>Interactive Vedic Kundali</span>
+                <span id="chart-style-badge" class="text-[10px] font-sans px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">North Style</span>
+              </h2>
+              <p class="text-xs text-slate-400">Click any house or planet to trace Bhrigu Saral Paddhati rays & Nadi trines</p>
+            </div>
+
+            <!-- Visual Overlay Mode: BSP Rays vs Nadi Trines -->
+            <div class="flex items-center gap-2 flex-wrap">
+              <div class="flex items-center gap-1 bg-slate-900 p-0.5 rounded-lg border border-slate-700 text-xs">
+                <button id="btn-mode-bsp" class="px-2 py-1 rounded bg-amber-500/20 text-amber-300 font-semibold text-[11px] transition">BSP Rays</button>
+                <button id="btn-mode-trines" class="px-2 py-1 rounded text-slate-400 hover:text-slate-200 font-semibold text-[11px] transition">Nadi Trines 1-5-9</button>
+              </div>
+
+              <!-- Planet Ray Filter -->
+              <select id="select-planet-ray" class="bg-slate-900 text-xs text-amber-300 border border-slate-700 rounded-lg px-2 py-1 focus:ring-1 focus:ring-amber-500 cursor-pointer">
+                <option value="ALL">All Planets</option>
+                <option value="Jupiter">Jupiter (Guru)</option>
+                <option value="Saturn">Saturn (Shani)</option>
+                <option value="Rahu">Rahu (North Node)</option>
+                <option value="Mars">Mars (Mangala)</option>
+                <option value="Venus">Venus (Shukra)</option>
+                <option value="Mercury">Mercury (Budha)</option>
+                <option value="Sun">Sun (Surya)</option>
+                <option value="Ketu">Ketu (South Node)</option>
+                <option value="Moon">Moon (Chandra)</option>
+                <option value="NONE">Clear Overlays</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- SVG Chart Area -->
+          <div class="relative w-full aspect-square max-w-[560px] mx-auto bg-vedic-dark/80 rounded-xl border border-slate-800 shadow-inner flex items-center justify-center p-2">
+            <!-- Dynamic SVG Container -->
+            <svg id="kundali-svg" viewBox="0 0 500 500" class="w-full h-full select-none">
+              <!-- Rendered programmatically via app.js -->
+            </svg>
+
+            <!-- Floating Legend on SVG -->
+            <div class="absolute bottom-3 left-3 bg-slate-900/90 backdrop-blur-md px-2.5 py-1.5 rounded-lg border border-slate-700 text-[10px] text-slate-300 space-y-0.5 pointer-events-none hidden sm:block">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-0.5 bg-amber-400 inline-block"></span>
+                <span>Jupiter 10th Aspect</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-0.5 bg-indigo-400 inline-block"></span>
+                <span>Saturn 3rd Action</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-0.5 bg-cyan-400 inline-block"></span>
+                <span>Rahu 9th Karmic Loop</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Planet Pills Toolbar Below Chart -->
+          <div class="mt-4 pt-3 border-t border-slate-800 flex flex-wrap items-center justify-center gap-1.5" id="planet-quick-bar">
+            <!-- Rendered by JS -->
+          </div>
+
+        </div>
+
+        <!-- House & Planetary Inspector Column -->
+        <div class="lg:col-span-5 space-y-4">
+          
+          <!-- Selected House Inspection Card -->
+          <div id="inspector-card" class="bg-vedic-card rounded-2xl border border-vedic-border p-5 shadow-lg relative overflow-hidden">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800">
+              <div>
+                <span class="text-[10px] font-semibold text-amber-400 tracking-wider uppercase font-cinzel">House Inspector</span>
+                <h3 id="inspector-house-title" class="text-lg font-cinzel font-bold text-slate-100">House 1 (Tanu Bhava)</h3>
+              </div>
+              <span id="inspector-sign-badge" class="px-2.5 py-1 text-xs rounded-lg bg-amber-500/10 text-amber-300 border border-amber-500/30 font-medium">Virgo (Kanya)</span>
+            </div>
+
+            <!-- House Details Grid -->
+            <div class="mt-3.5 space-y-3 text-xs">
+              <div class="grid grid-cols-2 gap-2 text-slate-300">
+                <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800">
+                  <span class="text-slate-400 block text-[10px]">House Lord:</span>
+                  <span id="inspector-house-lord" class="font-semibold text-slate-200">Mercury (Budha)</span>
+                </div>
+                <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800">
+                  <span class="text-slate-400 block text-[10px]">Natural Karaka:</span>
+                  <span id="inspector-house-karaka" class="font-semibold text-slate-200">Sun (Surya)</span>
+                </div>
+              </div>
+
+              <!-- Occupants -->
+              <div class="bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                <span class="text-slate-400 block text-[10px] mb-1">Occupying Planets:</span>
+                <div id="inspector-occupants" class="flex flex-wrap gap-1.5 text-slate-200">
+                  <span class="text-slate-500 italic">No direct occupants</span>
+                </div>
+              </div>
+
+              <!-- BSP Rules Firing on this House -->
+              <div class="bg-slate-900/80 p-3 rounded-lg border border-amber-500/30">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] uppercase font-bold text-amber-300 tracking-wider">BSP Rays & Rules Active:</span>
+                  <span id="inspector-rules-count-badge" class="text-[10px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-200 font-bold">2 Rules</span>
+                </div>
+                <div id="inspector-bsp-list" class="space-y-2 text-[11px] text-slate-300">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <!-- House Impact Synthesis -->
+              <div class="bg-slate-900/40 p-3 rounded-lg border border-slate-800">
+                <span class="text-[10px] uppercase font-bold text-slate-400 tracking-wider block mb-1">Sage Bhrigu & Nadi Synthesis:</span>
+                <p id="inspector-house-synthesis" class="text-xs text-slate-300 leading-relaxed">
+                  Select any house on the kundali diagram to view its deep Bhrigu Saral Paddhati activation summary.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bhrigu Bindu & Upapada Lagna Twin Spotlight -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Bhrigu Bindu Highlight Box -->
+            <div class="bg-gradient-to-br from-emerald-950/40 via-vedic-card to-slate-900 rounded-xl border border-emerald-500/40 p-3.5 shadow-lg text-xs space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-cinzel font-bold text-emerald-300 text-xs">★ Bhrigu Bindu (BB)</span>
+                <span id="bb-summary-coords" class="px-1.5 py-0.5 rounded bg-emerald-900/60 text-emerald-200 border border-emerald-500/30 text-[10px] font-mono">Scorpio 22°</span>
+              </div>
+              <p class="text-slate-300 text-[11px] leading-tight">
+                Rahu-Moon midpoint; destiny portal. Transits of Saturn/Jupiter trigger life events.
+              </p>
+              <div class="text-[10px] text-emerald-400 font-medium pt-1 border-t border-emerald-900/50" id="bb-house-tag">
+                Active in House 3
+              </div>
+            </div>
+
+            <!-- Upapada Lagna (Nadi Highlight) -->
+            <div class="bg-gradient-to-br from-rose-950/40 via-vedic-card to-slate-900 rounded-xl border border-rose-500/40 p-3.5 shadow-lg text-xs space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-cinzel font-bold text-rose-300 text-xs">💍 Upapada Lagna (UL)</span>
+                <span id="ul-summary-coords" class="px-1.5 py-0.5 rounded bg-rose-950/60 text-rose-200 border border-rose-500/30 text-[10px] font-mono">Taurus (H9)</span>
+              </div>
+              <p class="text-slate-300 text-[11px] leading-tight">
+                Reflects marriage sustenance and spouse family status (Nadi decoding).
+              </p>
+              <div class="text-[10px] text-rose-400 font-medium pt-1 border-t border-rose-950/50" id="ul-sustenance-tag">
+                2nd from UL: Gemini (H10)
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 2: MARRIAGE & CAREER LIFE (JOB VS BUSINESS GUIDANCE) -->
+    <!-- ================================================================= -->
+    <section id="view-marriage-career" class="tab-pane hidden space-y-6">
+      
+      <!-- Top Spotlight Header -->
+      <div class="bg-gradient-to-r from-slate-900 via-vedic-card to-slate-900 rounded-2xl border border-amber-500/40 p-5 sm:p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-10 -bottom-10 w-60 h-60 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-10 -top-10 w-60 h-60 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-gradient-to-r from-amber-500/20 to-rose-500/20 text-amber-300 border border-amber-500/40">
+                Specialized Predictive Matrix
+              </span>
+              <span class="text-xs text-slate-400">Created by Raghav B Joshi • Codified Vedic Predictive Matrix</span>
+            </div>
+            <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-slate-100">
+              Marriage & Conjugal Life vs. Career (Job or Business)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-3xl leading-relaxed">
+              Evaluating <strong>House 6 (Service & Daily Grind)</strong>, <strong>House 7 (Vyapar & Partnerships)</strong>, <strong>House 10 (Authority & Karma)</strong>, along with <strong>Upapada Lagna (UL)</strong>, <strong>Venus-Ketu dynamics</strong>, and <strong>codified Saturn-Mercury Job vs Business rules</strong>.
+            </p>
+          </div>
+
+          <!-- Sub-View Navigation Pills -->
+          <div class="flex items-center gap-1.5 bg-slate-950/80 p-1.5 rounded-xl border border-slate-800 self-start md:self-center shrink-0">
+            <button id="subpill-career" class="subpill-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              <span>💼</span>
+              <span>Career: Job vs Business</span>
+            </button>
+            <button id="subpill-marriage" class="subpill-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200">
+              <span>💍</span>
+              <span>Marriage & Upapada</span>
+            </button>
+            <button id="subpill-both" class="subpill-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-slate-200">
+              <span>⚖️</span>
+              <span>Dual Overview</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION A: CAREER LIFE & JOB VS BUSINESS GUIDANCE -->
+      <div id="section-career-guidance" class="space-y-6">
+        
+        <!-- Big Verdict Card -->
+        <div class="bg-vedic-card rounded-2xl border border-vedic-border p-5 sm:p-6 shadow-xl relative overflow-hidden">
+          <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+            
+            <!-- Left: Direct Unequivocal Verdict -->
+            <div class="w-full lg:w-5/12 space-y-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400 font-cinzel block">
+                Primary Career Vector Assessment (Nadi Matrix)
+              </span>
+              
+              <div id="career-verdict-badge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-500/25 to-indigo-500/25 border border-amber-500/40">
+                <span id="career-verdict-icon" class="text-xl">🚀</span>
+                <span id="career-verdict-text" class="font-cinzel text-base sm:text-lg font-bold text-amber-200">
+                  Independent Business & Innovation Titan
+                </span>
+              </div>
+
+              <p id="career-verdict-explanation" class="text-xs text-slate-300 leading-relaxed">
+                Evaluating 6th House (Naukri/Service), 7th House (Vyapar/Commerce), 10th House (Executive Authority), 3rd House (Self-Effort/Enterprise), and key Karakas (Saturn, Mercury, Sun, Rahu).
+              </p>
+
+              <!-- Quick Highlights list -->
+              <div class="grid grid-cols-2 gap-2 text-[11px] pt-1">
+                <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800">
+                  <span class="text-slate-400 block text-[10px]">Service Bhava (6th):</span>
+                  <span id="career-h6-summary" class="font-semibold text-slate-200">Aquarius (Saturn)</span>
+                </div>
+                <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800">
+                  <span class="text-slate-400 block text-[10px]">Commerce Bhava (7th):</span>
+                  <span id="career-h7-summary" class="font-semibold text-slate-200">Pisces (Jupiter)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Dynamic Job vs Business Percentage Meter -->
+            <div class="w-full lg:w-7/12 bg-slate-900/70 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-4">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-indigo-400"></span>
+                  <span class="font-bold text-xs text-indigo-300">Corporate / Government Job</span>
+                </div>
+                <span class="text-xs font-cinzel text-slate-400 font-bold">vs</span>
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <span class="font-bold text-xs text-amber-300">Independent Business / Enterprise</span>
+                </div>
+              </div>
+
+              <!-- Animated Progress Bar -->
+              <div class="space-y-1.5">
+                <div class="w-full h-5 bg-slate-950 rounded-full overflow-hidden flex p-0.5 border border-slate-700">
+                  <div id="meter-job-bar" style="width: 28%;" class="h-full bg-gradient-to-r from-indigo-600 to-indigo-400 rounded-l-full transition-all duration-700 flex items-center justify-start pl-2 text-[10px] font-bold text-white">
+                    <span id="meter-job-percent">28%</span>
+                  </div>
+                  <div id="meter-biz-bar" style="width: 72%;" class="h-full bg-gradient-to-r from-amber-500 to-amber-300 rounded-r-full transition-all duration-700 flex items-center justify-end pr-2 text-[10px] font-bold text-slate-950">
+                    <span id="meter-biz-percent">72%</span>
+                  </div>
+                </div>
+                <div class="flex justify-between text-[10px] text-slate-400 px-1">
+                  <span>Structured Payroll / Security</span>
+                  <span class="text-amber-300 font-semibold">High Autonomy / Scalable Equity</span>
+                </div>
+              </div>
+
+              <!-- Clear Guidance Takeaway -->
+              <div id="career-recommendation-box" class="bg-amber-950/30 border border-amber-500/30 p-3 rounded-lg text-xs space-y-1 text-slate-200">
+                <!-- Dynamically populated by JS -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Career In-Depth Guidance Grid (4 Quadrants) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <!-- Card 1: Job Suitability -->
+          <div class="bg-vedic-card rounded-xl border border-slate-800 p-4 space-y-2">
+            <div class="flex items-center gap-2 text-indigo-300 font-bold text-xs font-cinzel">
+              <span class="p-1 rounded bg-indigo-500/20">🏛️</span>
+              <span>Job & Service Profile</span>
+            </div>
+            <div id="guidance-job-points" class="text-xs text-slate-300 space-y-1.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Card 2: Business & Enterprise Suitability -->
+          <div class="bg-vedic-card rounded-xl border border-slate-800 p-4 space-y-2">
+            <div class="flex items-center gap-2 text-amber-300 font-bold text-xs font-cinzel">
+              <span class="p-1 rounded bg-amber-500/20">📈</span>
+              <span>Business & Enterprise</span>
+            </div>
+            <div id="guidance-biz-points" class="text-xs text-slate-300 space-y-1.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Card 3: Best Industry & Sectors -->
+          <div class="bg-vedic-card rounded-xl border border-slate-800 p-4 space-y-2">
+            <div class="flex items-center gap-2 text-emerald-300 font-bold text-xs font-cinzel">
+              <span class="p-1 rounded bg-emerald-500/20">⚙️</span>
+              <span>Recommended Sectors</span>
+            </div>
+            <div id="guidance-industry-points" class="text-xs text-slate-300 space-y-1.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Card 4: Partnership & Critical Pitfalls -->
+          <div class="bg-vedic-card rounded-xl border border-slate-800 p-4 space-y-2">
+            <div class="flex items-center gap-2 text-rose-300 font-bold text-xs font-cinzel">
+              <span class="p-1 rounded bg-rose-500/20">⚠️</span>
+              <span>Partnership & Pitfalls</span>
+            </div>
+            <div id="guidance-partnership-points" class="text-xs text-slate-300 space-y-1.5">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Career BSP Trigger Timeline & Remedies -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Critical Career Ages -->
+          <div class="lg:col-span-7 bg-vedic-card rounded-xl border border-vedic-border p-5 space-y-3">
+            <h3 class="font-cinzel text-sm font-bold text-slate-200 flex items-center gap-2">
+              <span>Bhrigu Chronological Career Turning Points</span>
+              <span class="text-[10px] font-sans px-2 py-0.5 rounded bg-slate-800 text-amber-300">Ages of Breakout</span>
+            </h3>
+            <div id="career-milestone-rows" class="space-y-2 text-xs">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+
+          <!-- Career Vedic Remedies -->
+          <div class="lg:col-span-5 bg-vedic-card rounded-xl border border-amber-500/30 p-5 space-y-3">
+            <h3 class="font-cinzel text-sm font-bold text-amber-300 flex items-center gap-2">
+              <span>Vedic Remedial Protocol for Professional Triumph</span>
+            </h3>
+            <div id="career-remedies-list" class="space-y-2 text-xs text-slate-300">
+              <!-- Rendered by JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- SECTION B: MARRIAGE & CONJUGAL LIFE GUIDANCE -->
+      <div id="section-marriage-guidance" class="space-y-6">
+        
+        <!-- Marriage Overview Card -->
+        <div class="bg-vedic-card rounded-2xl border border-vedic-border p-5 sm:p-6 shadow-xl relative overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            
+            <!-- Left: Marital Resonance Score -->
+            <div class="lg:col-span-5 space-y-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400 font-cinzel block">
+                Vivaha & Upapada Lagna (UL) Analysis
+              </span>
+              
+              <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-rose-500/20 to-amber-500/20 border border-rose-500/40 flex items-center justify-center text-2xl shrink-0">
+                  💍
+                </div>
+                <div>
+                  <h3 id="marriage-summary-title" class="font-cinzel font-bold text-lg text-slate-100">
+                    Spousal Harmony & Karmic Bond
+                  </h3>
+                  <span id="marriage-harmony-badge" class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                    84% Marital Resonance
+                  </span>
+                </div>
+              </div>
+
+              <p id="marriage-general-summary" class="text-xs text-slate-300 leading-relaxed">
+                Evaluating 7th House (Kalatra/Spouse), Upapada Lagna (UL), 2nd from UL (Sustenance of Marriage), Venus-Mars/Ketu yogas, and Bhrigu marriage activation cycles.
+              </p>
+
+              <!-- Marital Key Metrics -->
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800">
+                  <span class="text-slate-400 block text-[10px]">7th House Sign:</span>
+                  <span id="marriage-h7-sign" class="font-semibold text-slate-200">Pisces (Jupiter)</span>
+                </div>
+                <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-800">
+                  <span class="text-slate-400 block text-[10px]">Venus Placement:</span>
+                  <span id="marriage-venus-status" class="font-semibold text-slate-200">Capricorn 14°</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Spousal Nature, Timing & Upapada Verdict -->
+            <div class="lg:col-span-7 bg-slate-900/70 p-4 sm:p-5 rounded-xl border border-slate-800 space-y-3.5">
+              <h4 class="font-cinzel text-xs font-bold text-amber-200">Predicted Spousal Persona & Karmic Attributes</h4>
+              
+              <p id="spousal-nature-text" class="text-xs text-slate-300 leading-relaxed">
+                The partner carries intellectual, adaptable, and philosophically grounded attributes. Expect a partner who plays a pivotal role in expanding financial liquidity and organizing home stability.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+                <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800 space-y-1">
+                  <span class="text-[10px] font-bold text-rose-300 block uppercase tracking-wider">Marriage Timing Window:</span>
+                  <span id="marriage-timing-window" class="font-bold text-amber-300">Ages 25 - 28 (Venus/Mars Trigger)</span>
+                  <p class="text-[10px] text-slate-400">Peak Bhrigu activation years for conjugal knot</p>
+                </div>
+                <div class="bg-slate-950/70 p-2.5 rounded-lg border border-slate-800 space-y-1">
+                  <span class="text-[10px] font-bold text-indigo-300 block uppercase tracking-wider">Kuja (Manglik) Influence:</span>
+                  <span id="marriage-manglik-status" class="font-bold text-emerald-400">Mild / Non-Afflicting</span>
+                  <p id="marriage-manglik-note" class="text-[10px] text-slate-400">Balanced by benefics in kendras</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Special Nadi Marriage Insights Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          
+          <div class="bg-vedic-card rounded-xl border border-slate-800 p-4 space-y-2">
+            <span class="text-[10px] font-bold text-rose-400 uppercase tracking-wider block">Nadi Upapada Secret</span>
+            <h4 class="font-cinzel font-bold text-slate-200">Sustenance of Marriage (2nd from UL)</h4>
+            <p id="nadi-marriage-ul-text" class="text-slate-300 leading-relaxed">
+              If the 2nd house from Upapada Lagna contains benefics or its lord is exalted, the marital institution withstands severe external shocks.
+            </p>
+          </div>
+
+          <div class="bg-vedic-card rounded-xl border border-slate-800 p-4 space-y-2">
+            <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">Venus & Ketu Karmic Axis</span>
+            <h4 class="font-cinzel font-bold text-slate-200">Romantic Detachment & Renewal</h4>
+            <p id="nadi-marriage-venus-text" class="text-slate-300 leading-relaxed">
+              Venus aspected or conjoined by Ketu indicates romantic expectations must be transcended into unconditional spiritual companionship.
+            </p>
+          </div>
+
+          <div class="bg-vedic-card rounded-xl border border-slate-800 p-4 space-y-2">
+            <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider block">Bhrigu Bindu Conjugal Trigger</span>
+            <h4 class="font-cinzel font-bold text-slate-200">Destiny Junction</h4>
+            <p id="bsp-marriage-bb-text" class="text-slate-300 leading-relaxed">
+              Transits across the Bhrigu Bindu trigger sudden marriage arrangements and irreversible karmic bonding.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Marriage Vedic Remedies -->
+        <div class="bg-vedic-card rounded-xl border border-rose-500/30 p-5 space-y-3 text-xs">
+          <h3 class="font-cinzel text-sm font-bold text-rose-300 flex items-center gap-2">
+            <span>Sage Bhrigu & Nadi Remedies for Matrimonial Bliss</span>
+          </h3>
+          <div id="marriage-remedies-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-slate-300">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- TAB 3: BNN NADI & TRINES DECODER -->
+    <!-- ================================================================= -->
+    <section id="view-nadi-decoder" class="tab-pane hidden space-y-6">
+      
+      <!-- Top Nadi Header -->
+      <div class="bg-gradient-to-r from-indigo-950/60 via-vedic-card to-slate-900 rounded-2xl border border-indigo-500/40 p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute right-0 top-0 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative z-10 space-y-2 max-w-4xl">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">
+              Bhrigu Nandi Nadi Canon
+            </span>
+            <span class="text-xs text-slate-400">Created & Integrated by Raghav B Joshi</span>
+          </div>
+          <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-slate-100">
+            Bhrigu Nandi Nadi (BNN) Trines, Karmic Debts (Rinas) & Flow Matrix
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            This advanced synthesis unifies <strong>Bhrigu Saral Paddhati</strong> with <strong>BNN 1-5-9 Trinal Conjunctions</strong>, <strong>Front & Back Modifiers (2nd & 12th from each planet)</strong>, <strong>Bhrigu 12-Year Progression</strong>, and <strong>Ancestral Karmic Debts (Pitru, Matru, Stri, Guru Rinas)</strong> with practical behavioral remedies.
+          </p>
+        </div>
+      </div>
+
+      <!-- SECTION 1: BNN TRINE PLANETARY COMBINATIONS (1-5-9) -->
+      <div class="bg-vedic-card rounded-2xl border border-vedic-border p-5 sm:p-6 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-cinzel text-base font-bold text-amber-200 flex items-center gap-2">
+              <span>Bhrigu Nandi Nadi Trine Engine (1-5-9 Connections)</span>
+              <span id="trines-active-count" class="text-xs font-sans px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-semibold">4 Active Yogas</span>
+            </h3>
+            <p class="text-xs text-slate-400">Planets sitting in the same element (1-5-9 from each other) merge their energies seamlessly.</p>
+          </div>
+          <span class="text-[11px] text-slate-400 italic">Core Nadi Doctrine</span>
+        </div>
+
+        <div id="nadi-trines-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- SECTION 2: 2ND & 12TH SURROUNDING FLOW MATRIX (FOOD & DRAIN) -->
+      <div class="bg-vedic-card rounded-2xl border border-vedic-border p-5 sm:p-6 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-cinzel text-base font-bold text-indigo-200 flex items-center gap-2">
+              <span>The Planetary Food & Drain Matrix (2nd & 12th from Grahas)</span>
+            </h3>
+            <p class="text-xs text-slate-400">The 2nd house from any planet shows what feeds and sustains it; the 12th house shows what it spends, releases, or carries from past birth.</p>
+          </div>
+        </div>
+
+        <div id="nadi-flow-matrix" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- SECTION 3: KARMIC DEBTS (RINAS) & PRACTICAL ROOT REMEDIES -->
+      <div class="bg-vedic-card rounded-2xl border border-vedic-border p-5 sm:p-6 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-cinzel text-base font-bold text-rose-300 flex items-center gap-2">
+              <span>Ancestral Karmic Debt Decoder (Karmic Rinas)</span>
+            </h3>
+            <p class="text-xs text-slate-400">Specific past-life debts encoded in natal alignments, and non-ritualistic, practical remedies.</p>
+          </div>
+        </div>
+
+        <div id="nadi-rinas-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- SECTION 4: BHRIGU PROGRESSION TRACKER (12-YEAR WHEEL) -->
+      <div class="bg-vedic-card rounded-2xl border border-vedic-border p-5 sm:p-6 shadow-xl space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-3">
+          <div>
+            <h3 class="font-cinzel text-base font-bold text-emerald-300 flex items-center gap-2">
+              <span>Bhrigu 12-Year Progression Wheel (Jupiter / Saturn / Rahu Clock)</span>
+            </h3>
+            <p class="text-xs text-slate-400">Jupiter moves 1 house per year in a 12-year cycle. Select your current age to see where the progression wheel lands right now.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">Test Age:</span>
+            <input type="number" id="nadi-progression-age" min="1" max="100" value="36" class="w-16 bg-slate-900 border border-slate-700 text-amber-300 rounded px-2 py-1 text-xs text-center font-bold">
+          </div>
+        </div>
+
+        <div id="nadi-progression-result" class="bg-slate-900/80 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 4: BSP PREDICTIONS DASHBOARD -->
+    <!-- ========================================== -->
+    <section id="view-predictions" class="tab-pane hidden space-y-6">
+      
+      <!-- Top Overview Card -->
+      <div class="bg-vedic-card rounded-2xl border border-vedic-border p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-3xl space-y-2">
+          <span class="text-xs font-semibold text-amber-400 uppercase tracking-widest font-cinzel">Astrological Synthesis Engine</span>
+          <h2 class="font-cinzel text-xl sm:text-2xl font-bold text-slate-100">Bhrigu Saral Paddhati Karmic Breakdown</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Unlike classical Parashari aspects alone, Sage Bhrigu introduced codified direct activations that operate like invisible laser beams. Below is the full evaluation of which houses are charged, which planets demand effort, and where divine grace manifests.
+          </p>
+        </div>
+      </div>
+
+      <!-- Critical Double Transit & Convergence Alert Box -->
+      <div id="convergence-alert-box" class="bg-gradient-to-r from-amber-950/40 via-vedic-card to-indigo-950/40 rounded-2xl border border-amber-500/40 p-5 shadow-lg space-y-2">
+        <!-- Rendered by JS if double activations occur -->
+      </div>
+
+      <!-- House-by-House Activation Matrix Grid -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-cinzel text-base font-bold text-slate-200">12 Bhavas: BSP Ingress & Manifestation Ledger</h3>
+          <span class="text-xs text-slate-400">Click any card to inspect full details</span>
+        </div>
+
+        <div id="houses-matrix-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Planetary Specific BSP Dossier -->
+      <div class="bg-vedic-card rounded-2xl border border-vedic-border p-6 shadow-xl space-y-4">
+        <h3 class="font-cinzel text-base font-bold text-amber-200 flex items-center gap-2">
+          <span>Planetary BSP Vector Breakdown</span>
+          <span class="text-xs font-sans text-slate-400 font-normal">(How each planet implements its Bhrigu Canon)</span>
+        </h3>
+
+        <div id="planetary-vector-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 5: AGE TIMELINE (1 - 80 YEARS) -->
+    <!-- ========================================== -->
+    <section id="view-timeline" class="tab-pane hidden space-y-6">
+      
+      <!-- Timeline Control Header -->
+      <div class="bg-vedic-card rounded-2xl border border-vedic-border p-6 shadow-xl">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold text-amber-400 uppercase tracking-widest font-cinzel">BSP Trigger Age Matrix</span>
+            <h2 class="font-cinzel text-xl font-bold text-slate-100">Bhrigu Chronological Destiny Timeline</h2>
+            <p class="text-xs text-slate-300 mt-1 max-w-2xl">
+              In Bhrigu astrology, every planet triggers specific natal ages (e.g., Jupiter at 16, 32, 40; Saturn at 36, 42; Rahu at 18, 27, 42, 48). Select any age below to simulate planetary triggers and house activations.
+            </p>
+          </div>
+
+          <!-- Age Filter Selector -->
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <span class="text-[11px] text-slate-400 block">Selected Age:</span>
+              <span id="timeline-current-age-label" class="text-xl font-cinzel font-bold text-amber-300">Age 36</span>
+            </div>
+            <input type="range" id="timeline-age-slider" min="1" max="80" value="36" class="w-32 sm:w-44 accent-amber-500 cursor-pointer">
+          </div>
+        </div>
+
+        <!-- Filter Chips for Key BSP Ages -->
+        <div class="mt-5 pt-4 border-t border-slate-800 flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-slate-400 mr-2 text-[11px]">Milestone Ages:</span>
+          <button data-age="16" class="age-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-amber-500/20 text-slate-300 border border-slate-700 transition">16 (Jupiter)</button>
+          <button data-age="18" class="age-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-amber-500/20 text-slate-300 border border-slate-700 transition">18 (Rahu)</button>
+          <button data-age="21" class="age-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-amber-500/20 text-slate-300 border border-slate-700 transition">21 (Sun)</button>
+          <button data-age="24" class="age-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-amber-500/20 text-slate-300 border border-slate-700 transition">24 (Moon)</button>
+          <button data-age="25" class="age-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-amber-500/20 text-slate-300 border border-slate-700 transition">25 (Venus)</button>
+          <button data-age="28" class="age-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-amber-500/20 text-slate-300 border border-slate-700 transition">28 (Mars)</button>
+          <button data-age="32" class="age-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-amber-500/20 text-slate-300 border border-slate-700 transition">32 (Jup/Merc)</button>
+          <button data-age="36" class="age-chip active px-2.5 py-1 rounded-md bg-amber-500/30 text-amber-200 border border-amber-500/50 transition">36 (Saturn)</button>
+          <button data-age="40" class="age-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-amber-500/20 text-slate-300 border border-slate-700 transition">40 (Jupiter)</button>
+          <button data-age="42" class="age-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-amber-500/20 text-slate-300 border border-slate-700 transition">42 (Sat/Rahu)</button>
+          <button data-age="48" class="age-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-amber-500/20 text-slate-300 border border-slate-700 transition">48 (Rahu/Ketu)</button>
+          <button data-age="54" class="age-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-amber-500/20 text-slate-300 border border-slate-700 transition">54 (Ketu)</button>
+        </div>
+      </div>
+
+      <!-- Focused Age Detailed Drill-down -->
+      <div id="focused-age-card" class="bg-vedic-card rounded-2xl border border-amber-500/40 p-6 shadow-xl space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Full Age Chronological List -->
+      <div class="space-y-3">
+        <h3 class="font-cinzel text-base font-bold text-slate-200">Chronological Lifetime Milestones (Ages 1 - 80)</h3>
+        <div id="timeline-full-list" class="space-y-2.5">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 6: RULE EXPLORER (30 BSP RULES) -->
+    <!-- ========================================== -->
+    <section id="view-rules" class="tab-pane hidden space-y-6">
+      
+      <!-- Explorer Header & Filter Toolbar -->
+      <div class="bg-vedic-card rounded-2xl border border-vedic-border p-6 shadow-xl space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-semibold text-amber-400 uppercase tracking-widest font-cinzel">Bhrigu Saral Paddhati Canon</span>
+            <h2 class="font-cinzel text-xl font-bold text-slate-100">Codified BSP Rules Compendium</h2>
+            <p class="text-xs text-slate-300 mt-1">
+              Explore all 30 foundational rules with their Sanskrit aphorisms, mechanics, and testing status on current native chart.
+            </p>
+          </div>
+
+          <!-- Search Input -->
+          <div class="relative w-full md:w-64">
+            <input type="text" id="rule-search-input" placeholder="Search rules, planets, effects..." class="w-full bg-slate-900 border border-slate-700 text-xs rounded-xl pl-8 pr-3 py-2 text-slate-200 focus:outline-none focus:ring-1 focus:ring-amber-500">
+            <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Filter Buttons by Planet & Theme -->
+        <div class="pt-3 border-t border-slate-800 flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-slate-400 mr-2 text-[11px]">Filter Planet:</span>
+          <button data-rule-filter="ALL" class="rule-filter-btn active px-2.5 py-1 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30">All Rules</button>
+          <button data-rule-filter="Jupiter" class="rule-filter-btn px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Jupiter</button>
+          <button data-rule-filter="Saturn" class="rule-filter-btn px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Saturn</button>
+          <button data-rule-filter="Rahu" class="rule-filter-btn px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Rahu</button>
+          <button data-rule-filter="Mars" class="rule-filter-btn px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Mars</button>
+          <button data-rule-filter="Venus" class="rule-filter-btn px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Venus</button>
+          <button data-rule-filter="Mercury" class="rule-filter-btn px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Mercury</button>
+          <button data-rule-filter="Sun" class="rule-filter-btn px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Sun</button>
+          <button data-rule-filter="Ketu" class="rule-filter-btn px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Ketu</button>
+          <button data-rule-filter="Convergence" class="rule-filter-btn px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 border border-slate-700">Special & BB</button>
+        </div>
+      </div>
+
+      <!-- Rule Grid -->
+      <div id="rules-library-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Rendered by JS -->
+      </div>
+
+    </section>
+
+    <!-- ========================================== -->
+    <!-- TAB 7: CHART BUILDER & SANDBOX -->
+    <!-- ========================================== -->
+    <section id="view-editor" class="tab-pane hidden space-y-6">
+      
+      <div class="bg-vedic-card rounded-2xl border border-vedic-border p-6 shadow-xl space-y-6">
+        
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-3">
+          <div>
+            <h2 class="font-cinzel text-xl font-bold text-slate-100">Kundali Builder & Planetary Customizer</h2>
+            <p class="text-xs text-slate-400">Specify Lagna (Ascendant) and placements of 9 Grahas with exact signs, degrees, and retrograde flags.</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-reset-form" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 transition">Reset Defaults</button>
+            <button id="btn-save-chart" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-xs font-semibold text-slate-950 shadow-md shadow-amber-500/20 transition">Apply to Chart</button>
+          </div>
+        </div>
+
+        <!-- Chart Metadata -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Native / Chart Name</label>
+            <input type="text" id="input-native-name" value="Custom Native" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:ring-1 focus:ring-amber-500">
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Lagna (Ascendant) Sign</label>
+            <select id="input-lagna-sign" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-amber-300 focus:outline-none focus:ring-1 focus:ring-amber-500">
+              <!-- Rendered by JS -->
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Lagna Degree (0° - 29°59')</label>
+            <input type="number" id="input-lagna-degree" min="0" max="29.99" step="0.01" value="15.00" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-100 focus:outline-none focus:ring-1 focus:ring-amber-500">
+          </div>
+        </div>
+
+        <!-- 9 Graha Inputs Grid -->
+        <div class="space-y-2">
+          <h3 class="font-cinzel text-sm font-bold text-amber-300">Planetary Placements</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border border-slate-800 rounded-xl overflow-hidden">
+              <thead class="bg-slate-900/90 text-slate-400 text-[11px] uppercase border-b border-slate-800">
+                <tr>
+                  <th class="p-3">Graha (Planet)</th>
+                  <th class="p-3">Zodiac Sign (Rasi)</th>
+                  <th class="p-3">Degrees (0° - 30°)</th>
+                  <th class="p-3">Retrograde (℞)</th>
+                  <th class="p-3">Calculated House</th>
+                </tr>
+              </thead>
+              <tbody id="planetary-input-rows" class="divide-y divide-slate-800/60 bg-slate-900/40">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Saved Profiles Manager -->
+        <div class="pt-4 border-t border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-cinzel text-sm font-bold text-slate-200">Local Saved Charts Library</h3>
+            <button id="btn-export-json" class="text-xs text-amber-400 hover:underline">Download Chart Backup (JSON)</button>
+          </div>
+          <div id="saved-charts-list" class="flex flex-wrap gap-2 text-xs">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- PRINTABLE REPORT TEMPLATE (Hidden from normal UI, visible on print) -->
+  <div id="printable-report" class="hidden print:block p-8 bg-white text-slate-900">
+    <!-- Populated by JS during print -->
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-vedic-border/60 bg-vedic-surface/80 py-5 text-center text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2">
+        <span class="font-cinzel font-semibold text-amber-400">Bhrigu Saral Paddhati (BSP) Engine</span>
+        <span class="hidden sm:inline">•</span>
+        <span class="text-slate-300 font-medium">Created by <strong class="text-amber-300">Raghav B Joshi</strong></span>
+      </div>
+      <div class="flex items-center gap-2 text-slate-400">
+        <span>Decoded from Sage Bhrigu's Simplified Canons & Classical Bhrigu Nandi Nadi Traditions</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPT FILES -->
+  <script src="bsp-rules.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,4 +1,3 @@
-
 /**
  * Bhrigu Saral Paddhati (BSP) Engine v4.0 - Core Application Logic
  * Verified against index.html & bsp-rules.js (v4.0)

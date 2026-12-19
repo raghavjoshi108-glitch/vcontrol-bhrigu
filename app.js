@@ -1,5 +1,6 @@
 /**
  * Bhrigu Saral Paddhati (BSP) Engine v4.0 - Core Application Logic
+ * Includes Typeable Place of Birth (City/District/State/Country) Search + Multi-Ayanamsha
  * Verified against index.html & bsp-rules.js (v4.0)
  * Created by Raghav B Joshi
  */
@@ -1346,6 +1347,7 @@ function generatePrintableReport() {
         <div class="text-right text-xs">
           <p><strong>Native:</strong> ${chart.name}</p>
           <p><strong>DOB / TOB:</strong> ${chart.dob || "—"} ${chart.tob || ""}</p>
+          <p><strong>POB:</strong> ${chart.pob || "—"}</p>
           <p><strong>Lagna:</strong> ${SIGNS[chart.lagna.sign - 1].name} ${chart.lagna.degree.toFixed(1)}°</p>
         </div>
       </div>
@@ -1361,8 +1363,87 @@ function generatePrintableReport() {
 }
 
 // ==========================================================================
-// 8. BIRTH CHART MODAL, NAVIGATION & INITIALIZATION
+// 8. LIVE PLACE OF BIRTH SEARCH, MODAL, NAVIGATION & INITIALIZATION
 // ==========================================================================
+
+async function searchPlaceOfBirth(query) {
+  const q = (query || "").trim();
+  const statusEl = $("pob-lookup-status");
+  const resultsEl = $("pob-search-results");
+  if (!resultsEl) return;
+
+  if (q.length < 2) {
+    resultsEl.classList.add("hidden");
+    return;
+  }
+
+  if (statusEl) statusEl.textContent = "Searching...";
+  try {
+    const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&q=${encodeURIComponent(q)}`;
+    const res = await fetch(url, { headers: { Accept: "application/json" } });
+    const items = await res.json();
+
+    if (!Array.isArray(items) || items.length === 0) {
+      resultsEl.innerHTML = `<div class="p-2.5 text-slate-400 italic">No match found. You can still keep your typed place name and enter Lat/Lon manually.</div>`;
+      resultsEl.classList.remove("hidden");
+      if (statusEl) statusEl.textContent = "No match found";
+      return;
+    }
+
+    resultsEl.innerHTML = items.map((item, i) => `
+      <button type="button" data-pob-idx="${i}" class="w-full text-left px-3 py-2 hover:bg-slate-800 text-slate-200 transition block">
+        <div class="font-medium text-amber-200">${item.display_name}</div>
+        <div class="text-[10px] text-slate-400 font-mono">Lat: ${Number(item.lat).toFixed(4)}, Lon: ${Number(item.lon).toFixed(4)}</div>
+      </button>
+    `).join("");
+    resultsEl.classList.remove("hidden");
+    if (statusEl) statusEl.textContent = `Found ${items.length} places — tap one`;
+
+    resultsEl.querySelectorAll("[data-pob-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const picked = items[Number(btn.getAttribute("data-pob-idx"))];
+        const lat = Number(picked.lat);
+        const lon = Number(picked.lon);
+        const cc = (picked.address?.country_code || "").toLowerCase();
+        const tz = cc === "in" ? 5.5 : Math.round((lon / 15) * 2) / 2;
+
+        if ($("birth-input-pob")) $("birth-input-pob").value = picked.display_name;
+        if ($("birth-input-lat")) $("birth-input-lat").value = lat.toFixed(4);
+        if ($("birth-input-lon")) $("birth-input-lon").value = lon.toFixed(4);
+        if ($("birth-input-tz")) $("birth-input-tz").value = tz;
+        if ($("birth-city-preset")) $("birth-city-preset").value = "";
+        resultsEl.classList.add("hidden");
+        if (statusEl) statusEl.textContent = "Coordinates filled ✓";
+      });
+    });
+  } catch {
+    // Offline fallback: filter local GLOBAL_CITIES
+    const matches = (typeof GLOBAL_CITIES !== "undefined" ? GLOBAL_CITIES : [])
+      .filter(c => c.city.toLowerCase().includes(q.toLowerCase()));
+    if (matches.length > 0) {
+      resultsEl.innerHTML = matches.map((c, i) => `
+        <button type="button" data-local-pob="${i}" class="w-full text-left px-3 py-2 hover:bg-slate-800 text-slate-200 transition block">
+          <div class="font-medium text-amber-200">${c.city}</div>
+          <div class="text-[10px] text-slate-400 font-mono">Lat: ${c.lat}, Lon: ${c.lon} (Offline preset)</div>
+        </button>
+      `).join("");
+      resultsEl.classList.remove("hidden");
+      resultsEl.querySelectorAll("[data-local-pob]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const picked = matches[Number(btn.getAttribute("data-local-pob"))];
+          if ($("birth-input-pob")) $("birth-input-pob").value = picked.city;
+          if ($("birth-input-lat")) $("birth-input-lat").value = picked.lat;
+          if ($("birth-input-lon")) $("birth-input-lon").value = picked.lon;
+          if ($("birth-input-tz")) $("birth-input-tz").value = picked.tz;
+          resultsEl.classList.add("hidden");
+          if (statusEl) statusEl.textContent = "Preset filled ✓";
+        });
+      });
+    } else if (statusEl) {
+      statusEl.textContent = "Offline — use preset or manual Lat/Lon";
+    }
+  }
+}
 
 function openBirthModal(open = true, isNewPerson = false) {
   const modal = $("birth-modal");
@@ -1373,6 +1454,7 @@ function openBirthModal(open = true, isNewPerson = false) {
       if ($("birth-input-name")) $("birth-input-name").value = "";
       if ($("birth-input-date")) $("birth-input-date").value = "1995-01-01";
       if ($("birth-input-time")) $("birth-input-time").value = "09:30:00";
+      if ($("birth-input-pob")) $("birth-input-pob").value = "";
       if ($("birth-input-lat")) $("birth-input-lat").value = 12.9716;
       if ($("birth-input-lon")) $("birth-input-lon").value = 77.5946;
       if ($("birth-input-tz")) $("birth-input-tz").value = 5.5;
@@ -1381,10 +1463,13 @@ function openBirthModal(open = true, isNewPerson = false) {
       if ($("birth-input-name")) $("birth-input-name").value = c.name || "";
       if ($("birth-input-date") && c.dob) $("birth-input-date").value = c.dob;
       if ($("birth-input-time") && c.tob) $("birth-input-time").value = c.tob;
+      if ($("birth-input-pob")) $("birth-input-pob").value = c.pob || "";
       if ($("birth-input-lat") && c.lat !== undefined) $("birth-input-lat").value = c.lat;
       if ($("birth-input-lon") && c.lon !== undefined) $("birth-input-lon").value = c.lon;
       if ($("birth-input-tz") && c.tz !== undefined) $("birth-input-tz").value = c.tz;
     }
+    $("pob-search-results")?.classList.add("hidden");
+    setText("pob-lookup-status", "Type any place & tap Find");
     if ($("birth-input-ayanamsha")) $("birth-input-ayanamsha").value = c.ayanamsha || "lahiri";
     updateModalAyanamshaPreview();
     modal.classList.remove("hidden");
@@ -1434,19 +1519,38 @@ function setOverlayMode(mode) {
 }
 
 function initializeApp() {
-  // Populate city presets
+  // Populate city presets & sync with typeable POB input
   const citySelect = $("birth-city-preset");
   if (citySelect && typeof GLOBAL_CITIES !== "undefined") {
-    citySelect.innerHTML = `<option value="" disabled selected>-- Select City Preset --</option>` +
+    citySelect.innerHTML = `<option value="" disabled selected>-- Or pick a quick preset city --</option>` +
       GLOBAL_CITIES.map((c, idx) => `<option value="${idx}">${c.city}</option>`).join("");
     citySelect.addEventListener("change", e => {
       const city = GLOBAL_CITIES[Number(e.target.value)];
       if (!city) return;
+      if ($("birth-input-pob")) $("birth-input-pob").value = city.city;
       if ($("birth-input-lat")) $("birth-input-lat").value = city.lat;
       if ($("birth-input-lon")) $("birth-input-lon").value = city.lon;
       if ($("birth-input-tz")) $("birth-input-tz").value = city.tz;
+      $("pob-search-results")?.classList.add("hidden");
+      setText("pob-lookup-status", "Preset filled ✓");
     });
   }
+
+  // Live Place of Birth search (typeable City, District, State, Country)
+  let pobTimer = null;
+  $("birth-input-pob")?.addEventListener("input", e => {
+    clearTimeout(pobTimer);
+    pobTimer = setTimeout(() => searchPlaceOfBirth(e.target.value), 450);
+  });
+  $("birth-input-pob")?.addEventListener("keydown", e => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      searchPlaceOfBirth(e.target.value);
+    }
+  });
+  $("btn-search-pob")?.addEventListener("click", () => {
+    searchPlaceOfBirth($("birth-input-pob")?.value);
+  });
 
   // Tabs & quick pills
   document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab"))));
@@ -1470,10 +1574,11 @@ function initializeApp() {
 
   $("birth-details-form")?.addEventListener("submit", e => {
     e.preventDefault();
+    const typedPob = ($("birth-input-pob")?.value || "").trim();
     const cityIdx = $("birth-city-preset")?.value;
-    const pobLabel = cityIdx !== "" && cityIdx !== undefined && GLOBAL_CITIES[Number(cityIdx)]
-      ? GLOBAL_CITIES[Number(cityIdx)].city
-      : `${Number($("birth-input-lat")?.value || 0).toFixed(2)}°N, ${Number($("birth-input-lon")?.value || 0).toFixed(2)}°E`;
+    const pobLabel = typedPob
+      || (cityIdx !== "" && cityIdx !== undefined && GLOBAL_CITIES[Number(cityIdx)] ? GLOBAL_CITIES[Number(cityIdx)].city : "")
+      || `${Number($("birth-input-lat")?.value || 0).toFixed(2)}°N, ${Number($("birth-input-lon")?.value || 0).toFixed(2)}°E`;
 
     AppState.currentChart = calculateBirthChartFromDetails({
       name: $("birth-input-name")?.value,

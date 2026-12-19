@@ -262,7 +262,7 @@ body {
     background: #FFFFFF !important;
     color: #0F172A !important;
   }
-  header, nav, #view-chart, #view-marriage-career, #view-nadi-decoder, #view-predictions, #view-timeline, #view-rules, #view-editor, footer {
+  header, nav, #view-chart, #view-marriage-career, #view-nadi-decoder, #view-predictions, #view-timeline, #view-rules, #view-editor, footer, #birth-modal {
     display: none !important;
   }
   #printable-report {
